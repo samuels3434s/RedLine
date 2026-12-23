@@ -1,0 +1,50 @@
+﻿# Python temporary files
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Raw and processed ECG datasets
+data/raw/
+data/processed/
+v1/data/
+v2/data/
+*.npz
+*.npy
+*.hea
+*.dat
+*.mat
+*.edf
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git temporary files
+*.log
+
+# Backup files
+*.bak
+*~
+*.swp
