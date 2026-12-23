@@ -6,10 +6,6 @@
 
 RedLine is an experimental ECG anomaly detection project exploring normal-pattern learning using 1D Convolutional Autoencoders and reconstruction-based anomaly scoring.
 
-**Project:** HealthTech Innovation  
-**Team:** Team RedLine  
-**Event:** CRAFT N CODE (MP) · D³ 2026
-
 ---
 
 ## 1. Project Overview
