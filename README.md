@@ -89,7 +89,7 @@ Normal examples were used for autoencoder training and validation. Abnormal exam
 
 ### Training Configuration
 
-- Optimizer: Adam
+- Optimizer: Adaptive Moment Estimation
 - Loss function: Mean Squared Error
 - Batch size: 32
 - Maximum epochs: 40
