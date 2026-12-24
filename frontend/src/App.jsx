@@ -1,4 +1,4 @@
-﻿
+
 import './App.css'
 
 import { useState } from 'react'
@@ -16,6 +16,7 @@ import {
 
 import Performance from './pages/Performance'
 import Analyzer from './pages/Analyzer'
+import TechnicalDetails from './pages/TechnicalDetails'
 
 const navigation = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -176,28 +177,6 @@ function Overview() {
   )
 }
 
-function PlaceholderPage({ title, description }) {
-  return (
-    <div className="page-content">
-      <div className="section-heading">
-        <div>
-          <span className="eyebrow">REDLINE WORKSPACE</span>
-          <h3>{title}</h3>
-        </div>
-
-        <span className="prototype-tag">IN DEVELOPMENT</span>
-      </div>
-
-      <div className="placeholder-card">
-        <Activity size={38} />
-        <h4>{title}</h4>
-        <p>{description}</p>
-        <span>Module setup pending</span>
-      </div>
-    </div>
-  )
-}
-
 function App() {
   const [activePage, setActivePage] = useState('overview')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -213,12 +192,7 @@ function App() {
 
     performance: <Performance />,
 
-    technical: (
-      <PlaceholderPage
-        title="Technical Details"
-        description="Explore preprocessing, model architecture, datasets and training configuration."
-      />
-    ),
+    technical: <TechnicalDetails />,
   }
 
   return (
