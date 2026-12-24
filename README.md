@@ -60,6 +60,17 @@ RedLine has two major development iterations.
 
 ---
 
+## Presentations
+
+Explore both development iterations of RedLine:
+
+| Version | Description | Presentation |
+|---|---|---|
+| V1 | Initial reconstruction-based ECG anomaly detection proof of concept | [View V1 PDF](presentation/RedLine_V1.pdf) |
+| V2 | Improved preprocessing, multi-recording training and external MIT-BIH evaluation | [View V2 PDF](presentation/RedLine_V2.pdf) |
+
+---
+
 ## 3. V1 — Initial Proof of Concept
 
 V1 established the fundamental reconstruction-based anomaly detection approach.
