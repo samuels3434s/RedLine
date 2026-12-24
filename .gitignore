@@ -48,3 +48,9 @@ desktop.ini
 *.bak
 *~
 *.swp
+
+# Temporary integration-test recordings
+v2/results/metrics/mitdb_*_abnormal_test_128hz.csv
+
+# Local backend backup
+backend/main_dashboard_backup.py
