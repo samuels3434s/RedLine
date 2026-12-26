@@ -112,7 +112,7 @@ app.add_middleware(
 # HEALTH CHECK
 # =========================================================
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
     return {
         "project": "RedLine",
@@ -121,7 +121,7 @@ def root():
     }
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     return {
         "status": "healthy",
