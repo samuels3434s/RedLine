@@ -31,6 +31,14 @@ const navigation = [
   { id: 'datasets', label: 'Datasets & References', icon: Database },
 ]
 
+const VALID_PAGE_IDS = new Set(navigation.map((item) => item.id))
+
+function getPageFromHash() {
+  if (typeof window === 'undefined') return 'overview'
+  const hash = window.location.hash.replace(/^#/, '')
+  return VALID_PAGE_IDS.has(hash) ? hash : 'overview'
+}
+
 function Sidebar({ activePage, setActivePage, mobileOpen, setMobileOpen }) {
   return (
     <>
@@ -185,9 +193,30 @@ function Overview() {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState('overview')
+  const [activePage, setActivePage] = useState(getPageFromHash)
   const [mobileOpen, setMobileOpen] = useState(false)
   const mainAreaRef = useRef(null)
+
+  const navigateTo = (pageId) => {
+    const target = VALID_PAGE_IDS.has(pageId) ? pageId : 'overview'
+    setActivePage(target)
+    if (window.location.hash !== `#${target}`) {
+      window.history.pushState(null, '', `#${target}`)
+    }
+  }
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setActivePage(getPageFromHash())
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    window.addEventListener('popstate', handleHashChange)
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange)
+      window.removeEventListener('popstate', handleHashChange)
+    }
+  }, [])
 
   useEffect(() => {
     if (mainAreaRef.current) {
@@ -196,9 +225,8 @@ function App() {
     window.scrollTo(0, 0)
   }, [activePage])
 
-  const activeNavigation = navigation.find(
-    (item) => item.id === activePage
-  )
+  const activeNavigation =
+    navigation.find((item) => item.id === activePage) || navigation[0]
 
   const pageContent = {
     overview: <Overview />,
@@ -209,7 +237,7 @@ function App() {
 
     technical: <TechnicalDetails />,
 
-    'how-to-use': <HowToUse onNavigate={setActivePage} />,
+    'how-to-use': <HowToUse onNavigate={navigateTo} />,
 
     datasets: <Datasets />,
   }
@@ -218,7 +246,7 @@ function App() {
     <div className="app-shell">
       <Sidebar
         activePage={activePage}
-        setActivePage={setActivePage}
+        setActivePage={navigateTo}
         mobileOpen={mobileOpen}
         setMobileOpen={setMobileOpen}
       />

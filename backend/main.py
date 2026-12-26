@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import logging
 import os
 import io
 import json
@@ -78,6 +79,8 @@ PREPROCESSING_DATA = pd.read_csv(PREPROCESSING_PATH)
 NORM_MEAN = float(NORMALIZATION["mean"])
 NORM_STD = float(NORMALIZATION["std"])
 
+
+logger = logging.getLogger(__name__)
 
 # =========================================================
 # FASTAPI APPLICATION
@@ -599,7 +602,7 @@ async def analyze_ecg(
             detail="Please upload an ECG CSV file.",
         )
 
-    content = await file.read()
+    content = await file.read(MAX_UPLOAD_BYTES + 1)
 
     if len(content) > MAX_UPLOAD_BYTES:
         raise HTTPException(
@@ -694,9 +697,10 @@ async def analyze_ecg(
         ) from exc
 
     except Exception as exc:
+        logger.exception("Unexpected error during ECG analysis")
         raise HTTPException(
             status_code=500,
-            detail=f"ECG analysis failed: {str(exc)}",
+            detail="An unexpected error occurred while analyzing the ECG file.",
         ) from exc
 
 
