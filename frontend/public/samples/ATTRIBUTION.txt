@@ -1,0 +1,29 @@
+Sample ECG CSV Files — RedLine Research Prototype
+===================================================
+
+Source Database: MIT-BIH Arrhythmia Database (PhysioNet)
+Source URL:      https://physionet.org/content/mitdb/1.0.0/
+License:         Open Data Commons Attribution License (ODC-By) 1.0
+Citation:        Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia
+                 Database. IEEE Eng in Med and Biol 20(3):45-50 (May-June 2001).
+Platform Ref:    Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet.
+                 Circulation 101(23):e215-e220 (2000).
+
+Files Included:
+1. mitdb_208_mlii_360hz_60s.csv
+   - Record 208, channel 0 (MLII), 0:00 to 1:00 (60 seconds), 360 Hz, mV.
+2. mitdb_213_mlii_360hz_60s.csv
+   - Record 213, channel 0 (MLII), 2:00 to 3:00 (60 seconds), 360 Hz, mV.
+3. test_real_ecg_208.csv
+   - Record 208, channel 0 (MLII), 0:00 to 10:00 (600 seconds), 360 Hz, mV.
+
+Format:
+- UTF-8 CSV with header `timestamp,ecg`.
+- Timestamps in seconds (strictly increasing, uniform 1/360 s interval).
+- Signal amplitudes in physical millivolts (mV) exported via WFDB.
+
+Intended Use:
+- Demonstration and independent external evaluation only.
+- These recordings were NOT used to train the RedLine V2 autoencoder or
+  calibrate its thresholds.
+- Research prototype only; not intended for clinical diagnosis.

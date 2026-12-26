@@ -1,0 +1,600 @@
+.howto-page {
+  color: var(--redline-slate);
+}
+
+.howto-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.howto-intro h3,
+.howto-heading h3 {
+  color: var(--redline-navy);
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin: 8px 0;
+}
+
+.howto-intro p,
+.howto-heading > p {
+  color: #75808c;
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 0;
+}
+
+.howto-section {
+  margin-bottom: 34px;
+}
+
+.howto-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 17px;
+}
+
+.howto-heading-text {
+  max-width: 720px;
+}
+
+.howto-heading-text h3 {
+  color: var(--redline-navy);
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin: 8px 0;
+}
+
+.howto-heading-text p {
+  color: #75808c;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.howto-card,
+.howto-step-card,
+.howto-glossary-card,
+.howto-sample-card,
+.howto-threshold-card,
+.howto-disclaimer {
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-radius: 11px;
+}
+
+.howto-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.howto-card {
+  padding: 20px;
+}
+
+.howto-card-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+
+.howto-card-icon.teal {
+  color: var(--redline-teal);
+  background: #168c9115;
+}
+
+.howto-card-icon.crimson {
+  color: var(--redline-crimson);
+  background: #d6283912;
+}
+
+.howto-card h4 {
+  color: var(--redline-navy);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.howto-card p {
+  color: #75808c;
+  font-size: 11.5px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.howto-getting-started-note {
+  margin-top: 14px;
+  padding: 15px 18px;
+  background: white;
+  border: 1px solid #d6283930;
+  border-radius: 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.howto-getting-started-note svg {
+  flex-shrink: 0;
+  color: var(--redline-crimson);
+  margin-top: 1px;
+}
+
+.howto-getting-started-note strong {
+  display: block;
+  color: var(--redline-navy);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.howto-getting-started-note p {
+  color: #75808c;
+  font-size: 11.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.howto-req-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 16px;
+}
+
+.howto-req-item {
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-radius: 11px;
+  padding: 16px;
+}
+
+.howto-req-item span {
+  display: block;
+  color: #89939e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.howto-req-item strong {
+  display: block;
+  color: var(--redline-navy);
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.howto-req-item p {
+  color: #75808c;
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.howto-csv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.howto-code-card {
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.howto-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--redline-border);
+  background: #f7f8fa;
+}
+
+.howto-code-header strong {
+  color: var(--redline-navy);
+  font-size: 12px;
+}
+
+.howto-code-header span {
+  color: var(--redline-teal);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.howto-code-block {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--redline-navy);
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.howto-code-caption {
+  padding: 11px 16px;
+  color: #687482;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.howto-code-caption code {
+  color: var(--redline-navy);
+  background: #f2f4f7;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+
+.howto-format-note {
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-left: 3px solid var(--redline-teal);
+  border-radius: 9px;
+  padding: 14px 16px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #5b6673;
+}
+
+.howto-format-note strong {
+  color: var(--redline-navy);
+}
+
+.howto-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.howto-step-card {
+  padding: 18px;
+}
+
+.howto-step-num {
+  display: inline-block;
+  color: var(--redline-teal);
+  background: #168c9115;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+
+.howto-step-card h4 {
+  color: var(--redline-navy);
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.howto-step-card p {
+  color: #75808c;
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.howto-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  background: var(--redline-navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.howto-action-btn:hover {
+  background: #243c58;
+}
+
+.howto-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.howto-sample-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.howto-sample-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.howto-sample-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  color: var(--redline-teal);
+  background: #168c9115;
+}
+
+.howto-sample-badge.crimson {
+  color: var(--redline-crimson);
+  background: #d6283912;
+}
+
+.howto-sample-size {
+  color: #89939e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.howto-sample-card h4 {
+  color: var(--redline-navy);
+  font-size: 15px;
+  margin: 0;
+}
+
+.howto-sample-card > p {
+  color: #687482;
+  font-size: 11.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.howto-sample-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f7f8fa;
+  border: 1px solid var(--redline-border);
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+
+.howto-sample-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.howto-sample-meta span {
+  color: #89939e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.howto-sample-meta strong {
+  color: var(--redline-navy);
+  font-size: 11.5px;
+}
+
+.howto-sample-purpose {
+  color: #75808c;
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.howto-download-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 8px 12px;
+  border: 1px solid var(--redline-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--redline-navy);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.howto-download-btn:hover {
+  border-color: var(--redline-teal);
+  color: var(--redline-teal);
+  background: #f2fafa;
+}
+
+.howto-attribution-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-radius: 9px;
+  font-size: 11px;
+  color: #687482;
+  line-height: 1.6;
+}
+
+.howto-attribution-bar strong {
+  color: var(--redline-navy);
+}
+
+.howto-attribution-bar a {
+  color: var(--redline-teal);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.howto-attribution-bar a:hover {
+  text-decoration: underline;
+}
+
+.howto-glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.howto-glossary-card {
+  padding: 16px 18px;
+}
+
+.howto-glossary-card strong {
+  display: block;
+  color: var(--redline-navy);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.howto-glossary-card p {
+  color: #75808c;
+  font-size: 11.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.howto-threshold-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.howto-threshold-card {
+  padding: 18px;
+}
+
+.howto-threshold-card.is-default {
+  border-color: #168c9160;
+  background: #168c9108;
+}
+
+.howto-threshold-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.howto-threshold-top strong {
+  color: var(--redline-navy);
+  font-size: 13px;
+}
+
+.howto-threshold-top span {
+  color: var(--redline-teal);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.howto-threshold-val {
+  color: var(--redline-navy);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.howto-threshold-card p {
+  color: #75808c;
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.howto-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px;
+  border-color: #d6283930;
+}
+
+.howto-disclaimer svg {
+  flex-shrink: 0;
+  color: var(--redline-crimson);
+}
+
+.howto-disclaimer strong {
+  display: block;
+  color: var(--redline-navy);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.howto-disclaimer p {
+  color: #75808c;
+  font-size: 11.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .howto-req-grid,
+  .howto-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .howto-samples-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .howto-concept-grid,
+  .howto-csv-grid,
+  .howto-threshold-grid,
+  .howto-glossary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .howto-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .howto-intro {
+    flex-direction: column;
+  }
+
+  .howto-req-grid,
+  .howto-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}

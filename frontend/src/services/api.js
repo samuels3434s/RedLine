@@ -20,11 +20,15 @@ export async function getDashboard() {
   return response.json()
 }
 
-export async function analyzeECG(file, fs, threshold = 'p99') {
+export async function analyzeECG(file, fs = '', threshold = 'p99') {
   const formData = new FormData()
 
   formData.append('file', file)
-  formData.append('fs', fs)
+
+  if (fs !== '' && fs !== null && fs !== undefined) {
+    formData.append('fs', fs)
+  }
+
   formData.append('units', 'mV')
   formData.append('threshold_name', threshold)
 
@@ -33,10 +37,17 @@ export async function analyzeECG(file, fs, threshold = 'p99') {
     body: formData,
   })
 
-  const data = await response.json()
+  const contentType = response.headers.get('content-type') || ''
+  const data = contentType.includes('application/json')
+    ? await response.json()
+    : null
 
   if (!response.ok) {
-    throw new Error(data.detail || 'ECG analysis failed.')
+    throw new Error(data?.detail || 'ECG analysis failed.')
+  }
+
+  if (!data) {
+    throw new Error('Received an unexpected response from the RedLine backend.')
   }
 
   return data

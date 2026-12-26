@@ -1,4 +1,4 @@
-﻿.technical-page {
+.technical-page {
   color: var(--redline-slate);
 }
 
@@ -343,6 +343,121 @@
   margin-bottom: 10px;
 }
 
+.technical-detail-note {
+  margin-top: 14px;
+  padding: 13px 16px;
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-left: 3px solid var(--redline-teal);
+  border-radius: 9px;
+  color: #5b6673;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.technical-detail-note strong {
+  color: var(--redline-navy);
+}
+
+.technical-detail-note code,
+.technical-heading code,
+.technical-footnote code,
+.normalization-card code {
+  color: var(--redline-navy);
+  background: #f2f4f7;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10.5px;
+}
+
+.architecture-table-wrap {
+  margin-top: 14px;
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-radius: 11px;
+  overflow-x: auto;
+}
+
+.architecture-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.architecture-table th {
+  padding: 11px 14px;
+  color: #75808d;
+  background: #f7f8fa;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.architecture-table td {
+  padding: 10px 14px;
+  color: #46515d;
+  border-top: 1px solid var(--redline-border);
+}
+
+.architecture-table td strong {
+  color: var(--redline-navy);
+}
+
+.architecture-table td code {
+  color: var(--redline-navy);
+  background: #f2f4f7;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+}
+
+.architecture-table tr.bottleneck-row {
+  background: #168c910a;
+}
+
+.architecture-table tr.bottleneck-row td strong {
+  color: var(--redline-teal);
+}
+
+.model-artifacts-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding: 15px 18px;
+  background: white;
+  border: 1px solid var(--redline-border);
+  border-radius: 11px;
+}
+
+.model-artifacts-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.model-artifacts-bar span {
+  color: #89939e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.model-artifacts-bar strong {
+  color: var(--redline-navy);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.model-artifacts-bar small {
+  color: #75808c;
+  font-size: 11px;
+}
+
 .technical-disclaimer > svg {
   flex-shrink: 0;
   color: var(--redline-crimson);
@@ -360,7 +475,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .technical-spec-grid {
+  .technical-spec-grid,
+  .model-artifacts-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -372,6 +488,7 @@
 
   .pipeline-grid,
   .technical-spec-grid,
+  .model-artifacts-bar,
   .threshold-grid {
     grid-template-columns: 1fr;
   }

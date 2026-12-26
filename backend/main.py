@@ -9,7 +9,7 @@ import tensorflow as tf
 import wfdb
 from wfdb import processing
 
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, sosfiltfilt, resample_poly
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -134,16 +134,296 @@ def health():
 
 
 # =========================================================
+# SAMPLING FREQUENCY DETECTION AND RESAMPLING
+# =========================================================
+
+from fractions import Fraction
+
+
+MIN_SOURCE_FS = 100.0
+MAX_SOURCE_FS = 2000.0
+
+
+def detect_sampling_frequency(timestamps):
+    """
+    Estimate sampling frequency from regularly spaced timestamps.
+    Timestamps must be numeric and expressed in seconds.
+    """
+    timestamps = np.asarray(timestamps, dtype=np.float64)
+
+    if timestamps.ndim != 1 or len(timestamps) < 3:
+        raise ValueError("At least 3 timestamps are required.")
+
+    if not np.all(np.isfinite(timestamps)):
+        raise ValueError("Timestamps contain invalid values.")
+
+    intervals = np.diff(timestamps)
+
+    if np.any(intervals <= 0):
+        raise ValueError("Timestamps must be strictly increasing.")
+
+    median_interval = float(np.median(intervals))
+
+    if median_interval <= 0:
+        raise ValueError("Invalid timestamp interval.")
+
+    # Reject irregularly sampled recordings.
+    relative_deviation = np.abs(intervals - median_interval) / median_interval
+
+    if np.max(relative_deviation) > 0.05:
+        raise ValueError(
+            "Timestamp intervals are irregular. "
+            "Automatic sampling-frequency detection is unavailable."
+        )
+
+    return float(1.0 / median_interval)
+
+
+def validate_source_frequency(fs):
+    """Validate the source sampling frequency."""
+
+    fs = float(fs)
+
+    if not np.isfinite(fs):
+        raise ValueError("Invalid sampling frequency.")
+
+    if fs < MIN_SOURCE_FS:
+        raise ValueError(
+            f"Source sampling frequency must be at least "
+            f"{MIN_SOURCE_FS:g} Hz to preserve the 40 Hz analysis bandwidth."
+        )
+
+    if fs > MAX_SOURCE_FS:
+        raise ValueError(
+            f"Source sampling frequency cannot exceed "
+            f"{MAX_SOURCE_FS:g} Hz."
+        )
+
+    return fs
+
+
+def resample_ecg(signal, source_fs):
+    """
+    Resample ECG data to EXPECTED_FS using polyphase
+    filtering with anti-alias protection.
+    """
+
+    source_fs = validate_source_frequency(source_fs)
+
+    signal = np.asarray(signal, dtype=np.float64)
+
+    if source_fs == EXPECTED_FS:
+        return signal.copy()
+
+    ratio = Fraction(
+        EXPECTED_FS / source_fs
+    ).limit_denominator(10000)
+
+    resampled = resample_poly(
+        signal,
+        up=ratio.numerator,
+        down=ratio.denominator,
+    )
+
+    expected_length = int(round(
+        len(signal) * EXPECTED_FS / source_fs
+    ))
+
+    # Keep output duration consistent with the input.
+    resampled = resampled[:expected_length]
+
+    if len(resampled) < EXPECTED_FS * 10:
+        raise ValueError(
+            "Recording is shorter than 10 seconds after resampling."
+        )
+
+    return np.asarray(resampled, dtype=np.float64)
+
+
+    # =========================================================
+# CSV ECG FILE PARSER
+# =========================================================
+
+import re
+
+
+def parse_ecg_csv(content, supplied_fs=None):
+    """
+    Parse a CSV ECG recording and determine its source frequency.
+
+    Supported:
+    - Numeric timestamp + ECG columns.
+    - Explicit sampling_frequency metadata.
+    - Single-column ECG with manually supplied frequency.
+    """
+
+    try:
+        text = content.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError("CSV must use UTF-8 text encoding.") from exc
+
+    metadata = {}
+
+    data_lines = []
+
+    for line in text.splitlines():
+        stripped = line.strip()
+
+        if not stripped:
+            continue
+
+        if stripped.startswith("#"):
+            match = re.match(
+                r"#\s*([a-zA-Z_]+)\s*[:=]\s*(.+)",
+                stripped,
+            )
+
+            if match:
+                metadata[match.group(1).lower()] = (
+                    match.group(2).strip()
+                )
+        else:
+            data_lines.append(line)
+
+    if not data_lines:
+        raise ValueError("CSV contains no ECG data.")
+
+    dataframe = pd.read_csv(
+        io.StringIO("\n".join(data_lines)),
+        header=None,
+    )
+
+    # Detect and remove a single header row.
+    first_row = pd.to_numeric(
+        dataframe.iloc[0],
+        errors="coerce",
+    )
+
+    has_header = first_row.isna().any()
+
+    if has_header:
+        headers = [
+            str(value).strip().lower()
+            for value in dataframe.iloc[0]
+        ]
+
+        dataframe = dataframe.iloc[1:].reset_index(drop=True)
+    else:
+        headers = [
+            f"column_{i}"
+            for i in range(dataframe.shape[1])
+        ]
+
+    dataframe.columns = headers
+
+    # Identify timestamp columns.
+    timestamp_names = {
+        "time",
+        "timestamp",
+        "time_s",
+        "time_seconds",
+        "seconds",
+        "time_ms",
+        "timestamp_ms",
+    }
+
+    timestamp_column = next(
+        (
+            name for name in headers
+            if name in timestamp_names
+        ),
+        None,
+    )
+
+    if timestamp_column:
+        timestamps = pd.to_numeric(
+            dataframe[timestamp_column],
+            errors="coerce",
+        )
+
+        if timestamps.isna().any():
+            raise ValueError(
+                "Timestamp column must contain numeric values."
+            )
+
+        if timestamp_column in ("time_ms", "timestamp_ms"):
+            timestamps = timestamps / 1000.0
+
+        detected_fs = detect_sampling_frequency(
+            timestamps.to_numpy(dtype=float)
+        )
+
+        signal_columns = [
+            name for name in headers
+            if name != timestamp_column
+        ]
+
+        if len(signal_columns) != 1:
+            raise ValueError(
+                "CSV must contain exactly one ECG signal column "
+                "alongside its timestamp column."
+            )
+
+        signal_column = signal_columns[0]
+
+    else:
+        signal_columns = headers
+
+        if len(signal_columns) != 1:
+            raise ValueError(
+                "CSV must contain one ECG column, or one ECG "
+                "column alongside timestamps."
+            )
+
+        signal_column = signal_columns[0]
+
+        metadata_fs = metadata.get("sampling_frequency")
+
+        if metadata_fs is None:
+            metadata_fs = metadata.get("fs")
+
+        if metadata_fs is not None:
+            try:
+                detected_fs = float(metadata_fs)
+            except ValueError as exc:
+                raise ValueError(
+                    "Invalid sampling-frequency metadata."
+                ) from exc
+
+        elif supplied_fs is not None:
+            detected_fs = float(supplied_fs)
+
+        else:
+            raise ValueError(
+                "Sampling frequency could not be determined. "
+                "Provide timestamps, sampling-frequency metadata, "
+                "or the original frequency."
+            )
+
+    signal = pd.to_numeric(
+        dataframe[signal_column],
+        errors="coerce",
+    )
+
+    if signal.isna().any() or signal.empty:
+        raise ValueError(
+            "CSV contains missing or non-numeric ECG values."
+        )
+
+    return (
+        signal.to_numpy(dtype=np.float64),
+        validate_source_frequency(detected_fs),
+    )
+
+
+# =========================================================
 # ECG VALIDATION
 # =========================================================
 
 def validate_signal(signal, fs, units):
     signal = np.asarray(signal, dtype=np.float64)
 
-    if fs != EXPECTED_FS:
-        raise ValueError(
-            f"Sampling frequency must be {EXPECTED_FS} Hz."
-        )
+    fs = validate_source_frequency(fs)
 
     if units.lower() != "mv":
         raise ValueError("Signal units must be mV.")
@@ -151,10 +431,12 @@ def validate_signal(signal, fs, units):
     if signal.ndim != 1:
         raise ValueError("ECG data must contain one signal column.")
 
-    if len(signal) < EXPECTED_FS * 10:
+    duration_seconds = len(signal) / fs
+
+    if duration_seconds < 10:
         raise ValueError("ECG recording must be at least 10 seconds long.")
 
-    if len(signal) > EXPECTED_FS * MAX_SIGNAL_SECONDS:
+    if duration_seconds > MAX_SIGNAL_SECONDS + 1e-6:
         raise ValueError("ECG recording exceeds the 10-minute limit.")
 
     if not np.all(np.isfinite(signal)):
@@ -307,7 +589,7 @@ def get_threshold(name):
 @app.post("/api/analyze")
 async def analyze_ecg(
     file: UploadFile = File(...),
-    fs: int = Form(...),
+    fs: float | None = Form(None),
     units: str = Form("mV"),
     threshold_name: str = Form("p99"),
 ):
@@ -334,40 +616,26 @@ async def analyze_ecg(
     try:
         threshold = get_threshold(threshold_name)
 
-        # Read a single-column CSV.
-        dataframe = pd.read_csv(
-            io.BytesIO(content),
-            header=None,
+        # Parse ECG and determine its original sampling frequency.
+        original_signal, original_fs = parse_ecg_csv(
+            content,
+            supplied_fs=fs,
         )
 
-        if dataframe.shape[1] != 1:
-            raise ValueError(
-                "CSV must contain exactly one ECG signal column."
-            )
-
-        values = pd.to_numeric(
-            dataframe.iloc[:, 0],
-            errors="coerce",
-        )
-
-        # Allow a single non-numeric header row.
-        if values.isna().iloc[0]:
-            values = pd.to_numeric(
-                dataframe.iloc[1:, 0],
-                errors="coerce",
-            )
-
-        if values.isna().any() or values.empty:
-            raise ValueError(
-                "CSV contains missing or non-numeric ECG values."
-            )
-
-        signal = validate_signal(
-            values.to_numpy(dtype=float),
-            fs,
+        # Validate the original signal before resampling.
+        original_signal = validate_signal(
+            original_signal,
+            original_fs,
             units,
         )
 
+        # Convert the signal to the model's required frequency.
+        signal = resample_ecg(
+            original_signal,
+            original_fs,
+        )
+
+        # Run the existing V2 preprocessing pipeline at 128 Hz.
         (
             beats,
             peak_indices,
@@ -398,7 +666,11 @@ async def analyze_ecg(
 
         return {
             "status": "success",
+            "original_sampling_frequency": float(original_fs),
             "sampling_frequency": EXPECTED_FS,
+            "resampled": bool(original_fs != EXPECTED_FS),
+            "original_samples": int(len(original_signal)),
+            "processed_samples": int(len(signal)),
             "units": units,
             "threshold": {
                 "name": threshold_name,

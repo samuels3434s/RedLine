@@ -1,23 +1,30 @@
-﻿
-#root {
-  min-height: 100vh;
+﻿#root {
+  height: 100vh;
+  overflow: hidden;
 }
 
 .app-shell {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
+  overflow: hidden;
   background: var(--redline-bg);
 }
 
 .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
   width: 258px;
+  height: 100vh;
   flex-shrink: 0;
-  min-height: 100vh;
   background: var(--redline-navy);
   color: white;
   display: flex;
   flex-direction: column;
   padding: 27px 18px 20px;
+  overflow-y: auto;
+  z-index: 10;
 }
 
 .brand {
@@ -143,6 +150,10 @@
 .main-area {
   flex: 1;
   min-width: 0;
+  height: 100vh;
+  margin-left: 258px;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .topbar {
@@ -175,7 +186,6 @@
   gap: 20px;
 }
 
-.environment-label,
 .version-label {
   color: #778390;
   font-size: 10px;
@@ -396,6 +406,9 @@
   .sidebar {
     width: 225px;
   }
+  .main-area {
+  margin-left: 225px;
+}
 
   .page-content,
   .page-header {
@@ -423,7 +436,9 @@
     transform: translateX(-100%);
     transition: transform 0.25s;
   }
-
+.main-area {
+  margin-left: 0;
+}
   .sidebar.sidebar-open {
     transform: translateX(0);
   }
@@ -460,10 +475,9 @@
     flex: 1;
   }
 
-  .environment-label,
   .version-label {
-    display: none;
-  }
+  display: none;
+}
 
   .page-header {
     padding: 28px 18px 21px;

@@ -1,13 +1,15 @@
 
 import './App.css'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Activity,
   LayoutDashboard,
   HeartPulse,
   ChartNoAxesCombined,
   Cpu,
+  BookOpen,
+  Database,
   Menu,
   X,
   ChevronRight,
@@ -17,12 +19,16 @@ import {
 import Performance from './pages/Performance'
 import Analyzer from './pages/Analyzer'
 import TechnicalDetails from './pages/TechnicalDetails'
+import HowToUse from './pages/HowToUse'
+import Datasets from './pages/Datasets'
 
 const navigation = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'analyzer', label: 'ECG Analyzer', icon: HeartPulse },
   { id: 'performance', label: 'Model Performance', icon: ChartNoAxesCombined },
   { id: 'technical', label: 'Technical Details', icon: Cpu },
+  { id: 'how-to-use', label: 'How to Use', icon: BookOpen },
+  { id: 'datasets', label: 'Datasets & References', icon: Database },
 ]
 
 function Sidebar({ activePage, setActivePage, mobileOpen, setMobileOpen }) {
@@ -44,7 +50,7 @@ function Sidebar({ activePage, setActivePage, mobileOpen, setMobileOpen }) {
 
           <div>
             <h1>RedLine</h1>
-            <span>ECG INTELLIGENCE</span>
+            <span>ECG ANALYSIS</span>
           </div>
 
           <button
@@ -75,16 +81,16 @@ function Sidebar({ activePage, setActivePage, mobileOpen, setMobileOpen }) {
           ))}
         </nav>
 
-        <div className="sidebar-bottom">
+                  <div className="sidebar-bottom">
           <div className="status-indicator">
             <span className="status-dot" />
             <div>
-              <strong>Research prototype</strong>
-              <span>Local environment</span>
+              <strong>Research project</strong>
+              <span>ECG analysis system</span>
             </div>
           </div>
 
-          <p>REDLINE · PROOF OF CONCEPT</p>
+          <p>REDLINE · ECG RESEARCH</p>
         </div>
       </aside>
     </>
@@ -103,9 +109,10 @@ function Overview() {
             Identify the anomaly.
           </h2>
           <p>
-            An experimental ECG anomaly detection system using a
-            convolutional autoencoder and reconstruction error.
-          </p>
+  RedLine examines ECG signals, reconstructs individual
+  heartbeats, and highlights unusual patterns using
+  reconstruction error.
+</p>
         </div>
 
         <div className="welcome-graphic">
@@ -129,10 +136,10 @@ function Overview() {
           </span>
           <span className="card-label">INPUT</span>
           <h4>ECG Signal</h4>
-          <p>
-            Filtered ECG segments, processed into fixed-length
-            heartbeat windows.
-          </p>
+<p>
+  ECG recordings are filtered and divided into individual
+  heartbeat segments for analysis.
+</p>
         </div>
 
         <div className="info-card">
@@ -141,10 +148,10 @@ function Overview() {
           </span>
           <span className="card-label">MODEL</span>
           <h4>Convolutional Autoencoder</h4>
-          <p>
-            A compressed representation reconstructs the expected
-            ECG waveform.
-          </p>
+<p>
+  The model learns patterns in ECG signals and attempts to
+  reconstruct each heartbeat.
+</p>
         </div>
 
         <div className="info-card">
@@ -153,10 +160,10 @@ function Overview() {
           </span>
           <span className="card-label">OUTPUT</span>
           <h4>Reconstruction Error</h4>
-          <p>
-            Mean squared error is compared with an experimental
-            threshold.
-          </p>
+<p>
+  Each reconstructed heartbeat is scored using mean squared
+  error and compared against an experimental threshold.
+</p>
         </div>
       </div>
 
@@ -180,6 +187,14 @@ function Overview() {
 function App() {
   const [activePage, setActivePage] = useState('overview')
   const [mobileOpen, setMobileOpen] = useState(false)
+  const mainAreaRef = useRef(null)
+
+  useEffect(() => {
+    if (mainAreaRef.current) {
+      mainAreaRef.current.scrollTo({ top: 0, behavior: 'auto' })
+    }
+    window.scrollTo(0, 0)
+  }, [activePage])
 
   const activeNavigation = navigation.find(
     (item) => item.id === activePage
@@ -193,6 +208,10 @@ function App() {
     performance: <Performance />,
 
     technical: <TechnicalDetails />,
+
+    'how-to-use': <HowToUse onNavigate={setActivePage} />,
+
+    datasets: <Datasets />,
   }
 
   return (
@@ -204,7 +223,7 @@ function App() {
         setMobileOpen={setMobileOpen}
       />
 
-      <main className="main-area">
+      <main className="main-area" ref={mainAreaRef}>
         <header className="topbar">
           <button
             className="menu-button"
@@ -221,9 +240,6 @@ function App() {
           </div>
 
           <div className="topbar-right">
-            <span className="environment-label">
-              LOCAL ENVIRONMENT
-            </span>
 
             <button
               className="notification-button"
